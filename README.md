@@ -132,16 +132,3 @@ SpikeMultiFocus-GitHub/
 | TFI | 18.5661 | 0.5905 | 0.4976 | 0.06130 | 11.1064 | — |
 | TFP | 25.5952 | 0.8140 | 0.3632 | 0.04474 | 9.0382 | — |
 | **MFSPCS-Net (Ours)** | **39.6484** | **0.9764** | **0.0055** | **0.00042** | **5.7858** | **0.597** |
-
----
-
-
-
----
-```
-
----
-
-## 📄 开源协议与致谢 (License & Acknowledgements)
-
-本项目基于 [MIT License](LICENSE) 开源。代码设计与实验基准参考了脉冲视觉成像（TFP/TFI、SpikingSIM、Spike Dispersion）与多聚焦图像融合（$\alpha$-Matte DSE、CAFM、CBAM、ISTA-Net）等领域的相关开源研究，在此一并致谢。
