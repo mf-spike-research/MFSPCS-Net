@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+conda-meta/
+
+# Datasets, checkpoints, logs, and generated outputs
+data/
+checkpoints/
+weights/
+logs/
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.dat
+*.npy
+*.npz
+*.h5
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+# Core Scientific Computing
+numpy>=1.24.0
+scipy>=1.10.0
+Pillow>=9.5.0
+PyYAML>=6.0
+tqdm>=4.65.0
+
+# Deep Learning (PyTorch)
+torch>=1.13.1
+torchvision>=0.14.1
+
+# Image Processing & Metrics
+opencv-python>=4.7.0
+scikit-image>=0.20.0
+
+# Optional: Perceptual & No-Reference IQA Metrics
+# lpips>=0.1.4
+# pyiqa>=0.1.10
+
+# Optional: ONNX Export & Verification
+# onnx>=1.14.0
+# onnxruntime>=1.15.0
+
+# Optional: PC Offline Visualization GUI
+# PyQt5>=5.15.0

@@ -1,0 +1,60 @@
+# ==============================================================================
+# MFSPCS-Net 训练与推理配置文件 (对应论文第 3 章)
+# Lightweight Multi-Focus Spike Fusion & Reconstruction Network (Compressed Sensing)
+# ==============================================================================
+
+experiment:
+  name: "mfspcs_net_t41"
+  seed: 42
+  save_dir: "./checkpoints/mfspcs_net"
+  log_dir: "./logs/mfspcs_net"
+
+data:
+  dataset_root: "./data/SPIKE-MFIF-DUTS"
+  train_split: "train"          # 论文 2.5 节: 8000 组训练样本
+  val_split: "test"             # 论文 2.5 节: 2000 组测试样本
+  spike_length: 41              # 静态/常规场景 K=41; 高速运动目标可设为 K=21 (论文 5.5.3 节)
+  crop_size: [250, 400]         # [H, W], 与脉冲传感器分辨率 400(W)x250(H) 一致
+  train_patch_size: [128, 128]  # 训练随机裁剪尺寸 (None 表示全图)
+  num_workers: 4
+  online_simulate: false        # true: 从 RGB+Mask 在线仿真脉冲; false: 读取预生成脉冲文件
+
+model:
+  name: "MFSPCSNet"
+  spike_length: 41              # 必须与 data.spike_length 一致 (41 -> 20 曝光; 21 -> 10 曝光)
+  base_channels: 32             # LSEF / MEEF 基础特征通道数
+  sparse_channels: 128          # 稀疏编码 Z 的通道维度
+  num_ista_iters: 6             # ISTA 展开迭代次数 K
+  num_heads: 4                  # CAFM 全局注意力分支头数
+  stability_scale: 2.0          # 论文 3.4.1 节稳定常数 V (缓解迭代梯度爆炸)
+  clip_max: 10.0                # 稀疏编码 clip 上界
+  share_ista_weights: true      # 是否在 ISTA 迭代间共享字典 D / D^T 权重
+
+loss:
+  lambda_l1: 0.7                # L_loss = lambda * L_L1 + (1 - lambda) * L_gra (式 3-19)
+  grad_operator: "sobel"        # "sobel" 或 "diff"
+
+train:
+  optimizer: "Adam"
+  lr: 1.0e-3                    # 论文 3.5.1 节: 初始学习率 1e-3
+  betas: [0.9, 0.999]
+  weight_decay: 0.0
+  total_epochs: 1200            # 论文 3.5.1 节: 共 1200 次迭代 (epoch)
+  lr_milestones: [700, 1000]    # 第 700 和 1000 次降低为原值的 1/5
+  lr_gamma: 0.2
+  batch_size: 8                 # 论文 3.5.1 节: batch_size = 8
+  grad_clip_norm: 5.0
+  save_interval: 50
+  val_interval: 20
+  use_amp: false
+
+eval:
+  benchmark_root: "./data/benchmarks"
+  datasets:
+    - "Spike-Lytro"
+    - "Spike-Grayscale"
+    - "Spike-MFI-WHU"
+    - "Spike-MFFW"
+    - "Spike-REDS"
+  save_visuals: true
+  output_dir: "./outputs/mfspcs_eval"

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spike-multifocus"
+version = "1.0.0"
+description = "Compressed Sensing-based Multi-Focus Spike Fusion Reconstruction (MFSPCS-Net) & Dual-Focus Search (SDBD-Net)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "Pillow>=9.5.0",
+    "PyYAML>=6.0",
+    "tqdm>=4.65.0",
+    "torch>=1.13.1",
+    "torchvision>=0.14.1",
+    "opencv-python>=4.7.0",
+    "scikit-image>=0.20.0",
+]
+
+[project.optional-dependencies]
+metrics = ["lpips>=0.1.4", "pyiqa>=0.1.10"]
+onnx = ["onnx>=1.14.0", "onnxruntime>=1.15.0"]
+gui = ["PyQt5>=5.15.0"]
+
+[tool.setuptools.packages.find]
+include = ["spike_mff*"]

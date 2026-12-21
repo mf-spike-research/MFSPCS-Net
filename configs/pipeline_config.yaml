@@ -1,0 +1,27 @@
+# ==============================================================================
+# 双聚焦搜索与脉冲多聚焦融合软件流水线配置
+# ==============================================================================
+
+sensor:
+  width: 400                    # 脉冲传感器宽度 W
+  height: 250                   # 脉冲传感器高度 H
+  fps: 20000                    # 等效采样帧率 (50 us 周期)
+
+focus_stack:
+  autofocus_window: 80          # 自动对焦评价窗口长度
+  autofocus_stride: 40          # 自动对焦滑动步长
+  dual_search_window: 50        # 双聚焦搜索评价窗口长度 (40 或 50)
+  dual_search_stride: 50        # 双聚焦搜索步长
+  fusion_spike_length: 41       # 融合/分割脉冲长度 (常规静态 41, 高速运动 21)
+  tfp_preview_window: 50        # TFP 预览窗口长度
+  intensity_curve_bins: 60      # 光强变化曲线分段数
+
+checkpoints:
+  mfspcs_ckpt_path: "./checkpoints/mfspcs_net/best.pth"
+  sdbd_ckpt_path: "./checkpoints/sdbd_net/best.pth"
+  device: "cuda"                # "cuda" 或 "cpu"
+
+viewer:
+  default_gamma: 2.20
+  default_display_mode: "No Mirror"   # "No Mirror" | "Horizontal" | "Vertical"
+  default_interval_ms: 30

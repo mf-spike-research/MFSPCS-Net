@@ -1,0 +1,48 @@
+# ==============================================================================
+# SDBD-Net 训练与推理配置文件 (对应论文第 4 章 4.5 节)
+# Spatiotemporal Interactive Spike Defocus Blur Detection Network
+# ==============================================================================
+
+experiment:
+  name: "sdbd_net_t41"
+  seed: 42
+  save_dir: "./checkpoints/sdbd_net"
+  log_dir: "./logs/sdbd_net"
+
+data:
+  dataset_root: "./data/SPIKE-DBD-DUT"
+  train_split: "train"          # 论文 4.6.1 节: 600 对散焦脉冲与掩码
+  val_split: "test"             # 论文 4.6.1 节: 100 对散焦脉冲与掩码
+  spike_length: 41              # 输入脉冲子序列长度 T (默认 41 帧)
+  image_size: [250, 400]        # [H, W]
+  train_patch_size: [256, 256]  # 训练缩放/裁剪尺寸
+  num_workers: 4
+  online_simulate: false
+
+model:
+  name: "SDBDNet"
+  spike_length: 41
+  embed_channels: 16            # Spike Embedding 局部/全局输出基础通道
+  encoder_channels: [32, 64, 128, 256]  # 论文 4.5.1 节 4 层金字塔通道数
+  mser_hidden_channels: 32      # MSER 边缘细化模块隐藏通道数
+  sobel_mode: "xy"              # "xy": 标准固定 Sobel X/Y 算子; "thesis_literal": 论文式 4-19 字面核
+  attention_mode: "channel"     # "channel" (高分辨率显存友好) 或 "spatial_pooled" (空间下采样自注意力)
+
+loss:
+  alpha_bce: 1.0                # L_loss = alpha * L_BCE + beta * L_SSIM + lambda * L_IoU (式 4-22)
+  beta_ssim: 1.0
+  lambda_iou: 1.0
+
+train:
+  optimizer: "Adam"
+  lr: 1.0e-4                    # 论文 4.6.1 节: 初始学习率 1e-4
+  betas: [0.9, 0.999]
+  weight_decay: 0.0
+  total_epochs: 2000            # 论文 4.6.1 节: 共 2000 次迭代
+  lr_milestones: [1000, 2000]   # 第 1000 和 2000 次降低为原值的 1/5
+  lr_gamma: 0.2
+  batch_size: 4                 # 论文 4.6.1 节: batch_size = 4
+  grad_clip_norm: 5.0
+  save_interval: 100
+  val_interval: 20
+  use_amp: false
